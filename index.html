@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IronForge Fitness | Premium Gym Equipment</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css">
+    <link rel="stylesheet" href="styles.css ">
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-dumbbell"></i>
+                    <span>IronForge</span>
+                </div>
+
+                <nav>
+                    <ul id="navMenu">
+                        <li><a href="#home" class="active">Home</a></li>
+                        <li><a href="#featured">Featured</a></li>
+                        <li><a href="#categories">Categories</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="#testimonials">Reviews</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <div class="header-actions">
+                    <button class="action-btn" id="searchBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button class="action-btn" id="cartBtn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </button>
+                    <button class="action-btn" id="userBtn">
+                        <i class="fas fa-user"></i>
+                    </button>
+                    <button class="hamburger" id="hamburger">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-header">
+            <h3>Shopping Cart</h3>
+            <button class="action-btn" id="closeCart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div style="text-align: center; padding: 40px 20px; color: var(--text-light);">
+                <i class="fas fa-shopping-cart" style="font-size: 3rem; margin-bottom: 20px;"></i>
+                <p>Your cart is empty</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <button class="btn" style="width: 100%;" onclick="checkout()">
+                <i class="fas fa-shopping-bag"></i>
+                Checkout Now
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal Overlay -->
+    <div class="modal-overlay" id="modalOverlay"></div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>Transform Your Fitness Journey</h1>
+                <p>Premium gym equipment for home and commercial use. Professional quality, unbeatable prices, and expert support to help you achieve your fitness goals.</p>
+                <div class="hero-buttons">
+                    <a href="#featured" class="btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>Shop Now</span>
+                    </a>
+                    <a href="#categories" class="btn btn-outline">
+                        <i class="fas fa-th-large"></i>
+                        <span>Browse Categories</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Slider -->
+    <section class="featured-products" id="featured">
+        <div class="container">
+            <div class="section-title">
+                <h2>Featured Products</h2>
+                <p>Our best-selling gym equipment with premium quality</p>
+            </div>
+
+            <div class="swiper featuredSwiper">
+                <div class="swiper-wrapper">
+                    <!-- Product 1 -->
+                    <div class="swiper-slide">
+                        <div class="product-img" style="background-image: url('./pics/ProForm Treadmill 2000.avif');">
+                            <div class="product-badge">BEST SELLER</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">ProForm Treadmill 2000</h3>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span style="color: var(--text-light); font-size: 0.9rem;">(4.5)</span>
+                            </div>
+                            <div class="product-price">
+                                Rs. 5,800
+                                <span class="product-old-price">Rs. 6,800</span>
+                            </div>
+                            <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 15px;">
+                                Professional treadmill with 12% incline and heart rate monitoring
+                            </p>
+                            <div style="display:flex;gap:10px 15px;">
+                                <button class="btn" onclick="addToCart(13)" style="grid:1;padding:12px; margin-left : 10px">
+                                    <i class="fas fa-shopping-cart">
+                                    </i> Add to Cart</button>
+                                    <a href="Order.html">
+                                        <button class="btn" style="grid:1;padding:12px 25px; margin-left :25px">Order Now</button></a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+
+                    <!-- Product 2 -->
+                    <div class="swiper-slide">
+                        <div class="product-img" style="background-image: url('./pics/Adjustable Dumbbells 20kg.jpg');">
+                            <div class="product-badge">SALE</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Adjustable Dumbbells 20kg</h3>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                                <span style="color: var(--text-light); font-size: 0.9rem;">(4.3)</span>
+                            </div>
+                            <div class="product-price">
+                                Rs. 2,500
+                                <span class="product-old-price">Rs. 3,500</span>
+                            </div>
+                            <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 15px;">
+                                Space-saving adjustable dumbbells set 5-50 lbs adjustable as your choice
+                            </p>
+                           <div style="display:flex;gap:10px 15px;">
+            <button class="btn" onclick="addToCart(14)" style="grid:1;padding:12px; margin-left : 10px">
+                <i class="fas fa-shopping-cart">
+                </i> Add to Cart</button>
+            <a href="Order.html">
+                <button class="btn" style="grid:1;padding:12px 25px; margin-left :25px">Order Now</button></a>
+            </div>
+                        </div>
+                    </div>
+                    <!-- Product 3 -->
+                    <div class="swiper-slide">
+                        <div class="product-img" style="background-image: url('./pics/Multi-Function Power Rack.jpg');">
+                            <div class="product-badge">NEW</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Multi-Function Power Rack</h3>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span style="color: var(--text-light); font-size: 0.9rem;">(4.8)</span>
+                            </div>
+                            <div class="product-price">Rs. 4,000
+                            <span class="product-old-price">Rs. 5,500</span></div>
+                            <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 15px;">
+                                Complete home gym system with cable pulley Multi-Function use
+                            </p>
+                            <div style="display:flex;gap:10px 15px;">
+            <button class="btn" onclick="addToCart(15)" style="grid:1;padding :12px; margin-left : 10px">
+                <i class="fas fa-shopping-cart">
+                </i> Add to Cart</button>
+            <a href="Order.html">
+                <button class="btn" style="grid:1;padding:12px 25px; margin-left :25px">Order Now</button></a>
+            </div>
+                    </div>
+                </div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <div class="section-title">
+                <h2>Shop By Category</h2>
+                <p>Find the perfect equipment for your specific fitness goals</p>
+            </div>
+            <div class="categories-grid"> 
+                <!-- Category 1 -->
+                <div class="category-card animate-on-scroll">
+                    <div class="category-img" style="background-image: url('./pics/Cardio Machines.avif');"></div>
+                    <div class="category-info">
+                        <h3>Cardio Machines</h3>
+                        <p style="color: var(--text-light); margin-bottom: 15px;">Treadmills, ellipticals, bikes & more</p>
+                        <button class="btn" onclick="filterProducts('cardio')" style="padding: 10px 20px; font-size: 0.9rem;">
+                            <i class="fas fa-arrow-right"></i>
+                            Shop Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Category 2 -->
+                <div class="category-card animate-on-scroll">
+                    <div class="category-img" style="background-image: url('./pics/Strength Training.avif');"></div>
+                    <div class="category-info">
+                        <h3>Strength Training</h3>
+                        <p style="color: var(--text-light); margin-bottom: 15px;">Dumbbells, barbells, racks & benches</p>
+                        <button class="btn" onclick="filterProducts('strength')" style="padding: 10px 20px; font-size: 0.9rem;">
+                            <i class="fas fa-arrow-right"></i>
+                            Shop Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Category 3 -->
+                <div class="category-card animate-on-scroll">
+                    <div class="category-img" style="background-image: url('./pics/Functional Training.avif');"></div>
+                    <div class="category-info">
+                        <h3>Functional Training</h3>
+                        <p style="color: var(--text-light); margin-bottom: 15px;">Kettlebells, resistance bands, TRX</p>
+                        <button class="btn" onclick="filterProducts('functional')" style="padding: 10px 20px; font-size: 0.9rem;">
+                            <i class="fas fa-arrow-right"></i>
+                            Shop Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Category 4 -->
+                <div class="category-card animate-on-scroll">
+                    <div class="category-img" style="background-image: url('./pics/Accessories.avif');"></div>
+                    <div class="category-info">
+                        <h3>Accessories</h3>
+                        <p style="color: var(--text-light); margin-bottom: 15px;">Mats, gloves, belts, bottles & more</p>
+                        <button class="btn" onclick="filterProducts('accessories')" style="padding: 10px 20px; font-size: 0.9rem;">
+                            <i class="fas fa-arrow-right"></i>
+                            Shop Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- All Products -->
+    <section class="all-products" id="products">
+        <div class="container">
+            <div class="section-title">
+                <h2>All Products</h2>
+                <p>Browse our complete collection of premium gym equipment</p>
+            </div>
+            
+            <div class="products-filter">
+                <button class="filter-btn active" onclick="filterProducts('all')">All Products</button>
+                <button class="filter-btn" onclick="filterProducts('cardio')">Cardio</button>
+                <button class="filter-btn" onclick="filterProducts('strength')">Strength</button>
+                <button class="filter-btn" onclick="filterProducts('functional')">Functional</button>
+                <button class="filter-btn" onclick="filterProducts('accessories')">Accessories</button>
+            </div>
+
+           <div class="products-grid">
+
+            <!-- Product 1 -->
+            <div class="product-card animate-on-scroll"data-category="strength">
+            <div class="product-badge">VALUE</div>
+            <div class="product-img" style="background-image:url('./pics/Adjustable Dumbbells Set.jpg');">
+            <div class="product-actions">
+            <div class="action-icon" onclick="addToCart(1)"><i class="fas fa-shopping-cart"></i></div>
+            <div class="action-icon" onclick="quickView(1)"><i class="fas fa-eye"></i></div>
+            <div class="action-icon" onclick="addToWishlist(1)"><i class="fas fa-heart"></i></div>
+            </div>
+            </div>
+            <div class="product-info">
+            <h3 class="product-title">Adjustable Dumbbells Set</h3>
+            <div class="product-rating">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+            <span style="color:var(--text-light);font-size:0.9rem;">(4.1)</span>
+            </div>
+            <div class="product-price">Rs. 3,800</div>
+            <p style="color:var(--text-light);font-size:0.9rem;margin-bottom:15px;">Heavy duty dumbbells for home workouts</p>
+            <div style="display:flex;gap:10px 15px;">
+            <button class="btn" onclick="addToCart(1)" style="grid:1;padding:12px;"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+            <a href="Order.html"><button class="btn" style="grid:1;padding:12px 15px;">Order Now</button></a>
+            </div>
+            </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card animate-on-scroll" data-category="accessories">
+            <div class="product-badge">VALUE</div>
+            <div class="product-img" style="background-image:url('./pics/Premium Yoga Mat.jpg');">
+            <div class="product-actions">
+            <div class="action-icon" onclick="addToCart(2)"><i class="fas fa-shopping-cart"></i></div>
+            <div class="action-icon" onclick="quickView(2)"><i class="fas fa-eye"></i></div>
+            <div class="action-icon" onclick="addToWishlist(2)"><i class="fas fa-heart"></i></div>
+            </div>
+            </div>
+            <div class="product-info">
+            <h3 class="product-title">Premium Yoga Mat</h3>
+            <div class="product-rating">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+            <span style="color:var(--text-light);font-size:0.9rem;">(3.9)</span>
+            </div>
+            <div class="product-price">Rs. 2,900</div>
+            <p style="color:var(--text-light);font-size:0.9rem;margin-bottom:15px;">Non-slip yoga mat for daily training</p>
+            <div style="display:flex;gap:10px 15px;">
+            <button class="btn" onclick="addToCart(2)" style="grid:1;padding:12px;"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+            <a href="Order.html"><button class="btn" style="grid:1;padding:12px 15px;">Order Now</button></a>
+            </div>
+            </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card animate-on-scroll" data-category="strength">
+            <div class="product-badge">VALUE</div>
+            <div class="product-img" style="background-image:url('./pics/Kettlebell 12kg.jpg');">
+            <div class="product-actions">
+            <div class="action-icon" onclick="addToCart(3)"><i class="fas fa-shopping-cart"></i></div>
+            <div class="action-icon" onclick="quickView(3)"><i class="fas fa-eye"></i></div>
+            <div class="action-icon" onclick="addToWishlist(3)"><i class="fas fa-heart"></i></div>
+            </div>
+            </div>
+            <div class="product-info">
+            <h3 class="product-title">Kettlebell 12kg</h3>
+            <div class="product-rating">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+            <span style="color:var(--text-light);font-size:0.9rem;">(4.3)</span>
+            </div>
+            <div class="product-price">Rs. 3,600</div>
+            <p style="color:var(--text-light);font-size:0.9rem;margin-bottom:15px;">Perfect kettlebell for strength training</p>
+            <div style="display:flex;gap:10px 15px;">
+            <button class="btn" onclick="addToCart(3)" style="grid:1;padding:12px;"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+            <a href="Order.html"><button class="btn" style="grid:1;padding:12px 15px;">Order Now</button></a>
+            </div>
+            </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="product-card animate-on-scroll" data-category="accessories">
+            <div class="product-badge">VALUE</div>
+            <div class="product-img" style="background-image:url('./pics/Gym Gloves.jpg');">
+            <div class="product-actions">
+            <div class="action-icon" onclick="addToCart(4)"><i class="fas fa-shopping-cart"></i></div>
+            <div class="action-icon" onclick="quickView(4)"><i class="fas fa-eye"></i></div>
+            <div class="action-icon" onclick="addToWishlist(4)"><i class="fas fa-heart"></i></div>
+            </div>
+            </div>
+            <div class="product-info">
+            <h3 class="product-title">Gym Gloves</h3>
+            <div class="product-rating">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+            <span style="color:var(--text-light);font-size:0.9rem;">(3.8)</span>
+            </div>
+            <div class="product-price">Rs. 2,700</div>
+            <p style="color:var(--text-light);font-size:0.9rem;margin-bottom:15px;">Comfort grip gloves for heavy lifting</p>
+            <div style="display:flex;gap:10px 15px;">
+            <button class="btn" onclick="addToCart(4)" style="grid:1;padding:12px;"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+            <a href="Order.html"><button class="btn" style="grid:1;padding:12px 15px;">Order Now</button></a>
+            </div>
+            </div>
+            </div>
+
+            <!-- Product 5 -->
+            <div class="product-card animate-on-scroll" data-category="cardio">
+            <div class="product-badge">VALUE</div>
+            <div class="product-img" style="background-image:url('./pics/Skipping Rope.jpg');">
+            <div class="product-actions">
+            <div class="action-icon" onclick="addToCart(5)"><i class="fas fa-shopping-cart"></i></div>
+            <div class="action-icon" onclick="quickView(5)"><i class="fas fa-eye"></i></div>
+            <div class="action-icon" onclick="addToWishlist(5)"><i class="fas fa-heart"></i></div>
+            </div>
+            </div>
+            <div class="product-info">
+            <h3 class="product-title">Skipping Rope</h3>
+            <div class="product-rating">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+            <span style="color:var(--text-light);font-size:0.9rem;">(4.2)</span>
+            </div>
+            <div class="product-price">Rs. 2,500</div>
+            <p style="color:var(--text-light);font-size:0.9rem;margin-bottom:15px;">Speed rope for cardio & fat loss</p>
+            <div style="display:flex;gap:10px 15px;">
+            <button class="btn" onclick="addToCart(5)" style="grid:1;padding:12px;"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+            <a href="Order.html"><button class="btn" style="grid:1;padding:12px 15px;">Order Now</button></a>
+            </div>
+            </div>
+            </div>
+
+            <!-- Product 6 -->
+            <div class="product-card animate-on-scroll" data-category="functional">
+            <div class="product-badge">VALUE</div>
+            <div class="product-img" style="background-image:url('./pics/Ab Roller Wheel.jpg');">
+            <div class="product-actions">
+            <div class="action-icon" onclick="addToCart(6)"><i class="fas fa-shopping-cart"></i></div>
+            <div class="action-icon" onclick="quickView(6)"><i class="fas fa-eye"></i></div>
+            <div class="action-icon" onclick="addToWishlist(6)"><i class="fas fa-heart"></i></div>
+            </div>
+            </div>
+            <div class="product-info">
+            <h3 class="product-title">Ab Roller Wheel</h3>
+            <div class="product-rating">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+            <span style="color:var(--text-light);font-size:0.9rem;">(4.0)</span>
+            </div>
+            <div class="product-price">Rs. 2,600</div>
+            <p style="color:var(--text-light);font-size:0.9rem;margin-bottom:15px;">Core strengthening ab roller</p>
+            <div style="display:flex;gap:10px 15px;">
+            <button class="btn" onclick="addToCart(6)" style="grid:1;padding:12px;"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+            <a href="Order.html"><button class="btn" style="grid:1;padding:12px 15px;">Order Now</button></a>
+            </div>
+            </div>
+            </div>
+
+            <!-- Product 7 -->
+            <div class="product-card animate-on-scroll" data-category="cardio">
+            <div class="product-badge">VALUE</div>
+            <div class="product-img" style="background-image:url('./pics/Resistance Band Set.jpg');">
+            <div class="product-actions">
+            <div class="action-icon" onclick="addToCart(7)"><i class="fas fa-shopping-cart"></i></div>
+            <div class="action-icon" onclick="quickView(7)"><i class="fas fa-eye"></i></div>
+            <div class="action-icon" onclick="addToWishlist(7)"><i class="fas fa-heart"></i></div>
+            </div>
+            </div>
+            <div class="product-info">
+            <h3 class="product-title">Resistance Band Set</h3>
+            <div class="product-rating">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+            <span style="color:var(--text-light);font-size:0.9rem;">(4.0)</span>
+            </div>
+            <div class="product-price">Rs. 2,800</div>
+            <p style="color:var(--text-light);font-size:0.9rem;margin-bottom:15px;">5-piece resistance band set</p>
+            <div style="display:flex;gap:10px 15px;">
+            <button class="btn" onclick="addToCart(7)" style="grid:1;padding:12px;"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+            <a href="Order.html"><button class="btn" style="grid:1;padding:12px 15px;">Order Now</button></a>
+            </div>
+            </div>
+            </div>
+
+            <!-- Product 8 -->
+            <div class="product-card animate-on-scroll" data-category="cardio">
+            <div class="product-badge">VALUE</div>
+            <div class="product-img" style="background-image:url('./pics/Foam Roller.avif');">
+            <div class="product-actions">
+            <div class="action-icon" onclick="addToCart(8)"><i class="fas fa-shopping-cart"></i></div>
+            <div class="action-icon" onclick="quickView(8)"><i class="fas fa-eye"></i></div>
+            <div class="action-icon" onclick="addToWishlist(8)"><i class="fas fa-heart"></i></div>
+            </div>
+            </div>
+            <div class="product-info">
+            <h3 class="product-title">Foam Roller</h3>
+            <div class="product-rating">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+            <span style="color:var(--text-light);font-size:0.9rem;">(3.7)</span>
+            </div>
+            <div class="product-price">Rs. 2,900</div>
+            <p style="color:var(--text-light);font-size:0.9rem;margin-bottom:15px;">Muscle recovery foam roller</p>
+            <div style="display:flex;gap:10px 15px;">
+            <button class="btn" onclick="addToCart(8)" style="grid:1;padding:12px;"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+            <a href="Order.html"><button class="btn" style="grid:1;padding:12px 15px;">Order Now</button></a>
+            </div>
+            </div>
+            </div>
+
+            <!-- Product 9 -->
+            <div class="product-card animate-on-scroll" data-category="functional">
+            <div class="product-badge">VALUE</div>
+            <div class="product-img" style="background-image:url('./pics/Gym Wrist Support.avif');">
+            <div class="product-actions">
+            <div class="action-icon" onclick="addToCart(9)"><i class="fas fa-shopping-cart"></i></div>
+            <div class="action-icon" onclick="quickView(9)"><i class="fas fa-eye"></i></div>
+            <div class="action-icon" onclick="addToWishlist(9)"><i class="fas fa-heart"></i></div>
+            </div>
+            </div>
+            <div class="product-info">
+            <h3 class="product-title">Gym Wrist Support</h3>
+            <div class="product-rating">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+            <span style="color:var(--text-light);font-size:0.9rem;">(4.1)</span>
+            </div>
+            <div class="product-price">Rs. 2,500</div>
+            <p style="color:var(--text-light);font-size:0.9rem;margin-bottom:15px;">Wrist support straps for lifting</p>
+            <div style="display:flex;gap:10px 15px;">
+            <button class="btn" onclick="addToCart(9)" style="grid:1;padding:12px;"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+            <a href="Order.html"><button class="btn" style="grid:1;padding:12px 15px;">Order Now</button></a>
+            </div>
+            </div>
+            </div>
+
+            <!-- Product 10 -->
+            <div class="product-card animate-on-scroll" data-category="strength">
+            <div class="product-badge">VALUE</div>
+            <div class="product-img" style="background-image:url('./pics/Weight Lifting Belt.avif');">
+            <div class="product-actions">
+            <div class="action-icon" onclick="addToCart(10)"><i class="fas fa-shopping-cart"></i></div>
+            <div class="action-icon" onclick="quickView(10)"><i class="fas fa-eye"></i></div>
+            <div class="action-icon" onclick="addToWishlist(10)"><i class="fas fa-heart"></i></div>
+            </div>
+            </div>
+            <div class="product-info">
+            <h3 class="product-title">Weight Lifting Belt</h3>
+            <div class="product-rating">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+            <span style="color:var(--text-light);font-size:0.9rem;">(4.3)</span>
+            </div>
+            <div class="product-price">Rs. 3,400</div>
+            <p style="color:var(--text-light);font-size:0.9rem;margin-bottom:15px;">Back support belt for heavy lifts</p>
+            <div style="display:flex;gap:10px 15px;">
+            <button class="btn" onclick="addToCart(10)" style="grid:1;padding:12px;"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+            <a href="Order.html"><button class="btn" style="grid:1;padding:12px 15px;">Order Now</button></a>
+            </div>
+            </div>
+            </div>
+
+            <!-- Product 11 -->
+            <div class="product-card animate-on-scroll" data-category="functional">
+            <div class="product-badge">VALUE</div>
+            <div class="product-img" style="background-image:url('./pics/Push-Up Bars.jpg');">
+            <div class="product-actions">
+            <div class="action-icon" onclick="addToCart(11)"><i class="fas fa-shopping-cart"></i></div>
+            <div class="action-icon" onclick="quickView(11)"><i class="fas fa-eye"></i></div>
+            <div class="action-icon" onclick="addToWishlist(11)"><i class="fas fa-heart"></i></div>
+            </div>
+            </div>
+            <div class="product-info">
+            <h3 class="product-title">Push-Up Bars</h3>
+            <div class="product-rating">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+            <span style="color:var(--text-light);font-size:0.9rem;">(3.9)</span>
+            </div>
+            <div class="product-price">Rs. 2,600</div>
+            <p style="color:var(--text-light);font-size:0.9rem;margin-bottom:15px;">Anti-slip push-up bars</p>
+            <div style="display:flex;gap:10px 15px;">
+            <button class="btn" onclick="addToCart(11)" style="grid:1;padding:12px;"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+            <a href="Order.html"><button class="btn" style="grid:1;padding:12px 15px;">Order Now</button></a>
+            </div>
+            </div>
+            </div>
+
+            <!-- Product 12 -->
+            <div class="product-card animate-on-scroll" data-category="strength">
+            <div class="product-badge">VALUE</div>
+            <div class="product-img" style="background-image:url('./pics/Pull-Up Bar.jpg');">
+            <div class="product-actions">
+            <div class="action-icon" onclick="addToCart(12)"><i class="fas fa-shopping-cart"></i></div>
+            <div class="action-icon" onclick="quickView(12)"><i class="fas fa-eye"></i></div>
+            <div class="action-icon" onclick="addToWishlist(12)"><i class="fas fa-heart"></i></div>
+            </div>
+            </div>
+            <div class="product-info">
+            <h3 class="product-title">Pull-Up Bar</h3>
+            <div class="product-rating">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+            <span style="color:var(--text-light);font-size:0.9rem;">(4.2)</span>
+            </div>
+            <div class="product-price">Rs. 3,500</div>
+            <p style="color:var(--text-light);font-size:0.9rem;margin-bottom:15px;">Door-mounted pull-up bar</p>
+            <div style="display:flex;gap:10px 15px;">
+            <button class="btn" onclick="addToCart(12)" style="grid:1;padding:12px;"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+            <a href="Order.html"><button class="btn" style="grid:1;padding:12px 15px;">Order Now</button></a>
+            </div>
+            </div>
+            </div>
+           </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Choose IronForge</h2>
+                <p>We provide the best shopping experience for fitness enthusiasts</p>
+            </div>
+            <div class="features-grid">
+                <!-- Feature 1 -->
+                <div class="feature-card animate-on-scroll">
+                    <i class="fas fa-shipping-fast feature-icon"></i>
+                    <h3 style="margin-bottom: 10px;">Free Shipping</h3>
+                    <p style="color: var(--text-light);">Free delivery on orders over $99</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="feature-card animate-on-scroll">
+                    <i class="fas fa-shield-alt feature-icon"></i>
+                    <h3 style="margin-bottom: 10px;">2-Year Warranty</h3>
+                    <p style="color: var(--text-light);">Comprehensive warranty on all products</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="feature-card animate-on-scroll">
+                    <i class="fas fa-headset feature-icon"></i>
+                    <h3 style="margin-bottom: 10px;">24/7 Support</h3>
+                    <p style="color: var(--text-light);">Expert support available anytime</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="feature-card animate-on-scroll">
+                    <i class="fas fa-undo-alt feature-icon"></i>
+                    <h3 style="margin-bottom: 10px;">30-Day Returns</h3>
+                    <p style="color: var(--text-light);">Easy returns within 30 days</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Slider -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Customer Reviews</h2>
+                <p>See what our customers have to say about us</p>
+            </div>
+            <div class="swiper testimonialSwiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-text">
+                                "The quality of equipment is outstanding! My home gym feels professional now. The delivery was fast and setup was easy."
+                            </div>
+                            <div class="testimonial-author">
+                                <div class="author-img" style="background-image: url('https://randomuser.me/api/portraits/women/32.jpg');"></div>
+                                <div style="text-align: left;">
+                                    <h4 style="margin-bottom: 5px;">Sarah Johnson</h4>
+                                    <p style="color: var(--text-light); font-size: 0.9rem;">Personal Trainer</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-text">
+                                "Best customer service I've experienced. They helped me choose the perfect setup for my space and budget. Highly recommended!"
+                            </div>
+                            <div class="testimonial-author">
+                                <div class="author-img" style="background-image: url('https://randomuser.me/api/portraits/men/54.jpg');"></div>
+                                <div style="text-align: left;">
+                                    <h4 style="margin-bottom: 5px;">Michael Chen</h4>
+                                    <p style="color: var(--text-light); font-size: 0.9rem;">Fitness Enthusiast</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-text">
+                                "Fast shipping and premium quality. The power rack is incredibly sturdy and versatile for all my workouts. Worth every penny!"
+                            </div>
+                            <div class="testimonial-author">
+                                <div class="author-img" style="background-image: url('https://randomuser.me/api/portraits/men/67.jpg');"></div>
+                                <div style="text-align: left;">
+                                    <h4 style="margin-bottom: 5px;">David Wilson</h4>
+                                    <p style="color: var(--text-light); font-size: 0.9rem;">Gym Owner</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Stay Updated</h2>
+                <p>Subscribe to our newsletter for exclusive deals and fitness tips</p>
+            </div>
+            <form class="newsletter-form" id="newsletterForm">
+                <input type="email" placeholder="Enter your email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>IronForge Fitness</h3>
+                    <p style="color: var(--text-light); margin-bottom: 20px;">Premium gym equipment for serious fitness enthusiasts. Quality guaranteed.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#featured"><i class="fas fa-chevron-right"></i> Featured</a></li>
+                        <li><a href="#categories"><i class="fas fa-chevron-right"></i> Categories</a></li>
+                        <li><a href="#products"><i class="fas fa-chevron-right"></i> Products</a></li>
+                        <li><a href="#testimonials"><i class="fas fa-chevron-right"></i> Reviews</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="support.html"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+                        <li><a href="support.html"><i class="fas fa-chevron-right"></i> Shipping Policy</a></li>
+                        <li><a href="support.html"><i class="fas fa-chevron-right"></i> Returns</a></li>
+                        <li><a href="support.html"><i class="fas fa-chevron-right"></i> Warranty</a></li>
+                        <li><a href="support.html"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> Shop No-300 Saddar,Karachi</a></li>
+                        <li><a href="#"><i class="fas fa-phone"></i> +92 300 1234567</a></li>
+                        <li><a href="#"><i class="fas fa-envelope"></i> Ironforge7@gmail.com</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> Mon-Sat: 9AM-8PM</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 IronForge Fitness. All rights reserved. | Designed with <i class="fas fa-heart" style="color: var(--primary);"></i></p>
+            </div>
+        </div>
+    </footer>
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+    <script src="Apps.js"></script>
+</body>
+</html>
